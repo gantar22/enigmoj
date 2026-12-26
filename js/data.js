@@ -27,5 +27,6 @@ export const puzzleList = [
     'senpunkte',
     'senteme_2',
     'sur_sxildo',
+    'neniam_maljuniĝos',
 ];
 export const puzzleStore = {};

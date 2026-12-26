@@ -1,0 +1,879 @@
+{
+  "puzzle": [
+    [
+      {
+        "cell": 1
+      },
+      {
+        "cell": 2
+      },
+      {
+        "cell": 3
+      },
+      {
+        "cell": 4
+      },
+      "#",
+      {
+        "cell": 5
+      },
+      {
+        "cell": 6
+      },
+      {
+        "cell": 7
+      },
+      {
+        "cell": 8
+      },
+      "#",
+      {
+        "cell": 9
+      },
+      {
+        "cell": 10
+      },
+      {
+        "cell": 11
+      },
+      {
+        "cell": 12
+      },
+      {
+        "cell": 13
+      }
+    ],
+    [
+      {
+        "cell": 14
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 15
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      {
+        "cell": 16
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      }
+    ],
+    [
+      {
+        "cell": 17
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      {
+        "cell": 18
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      }
+    ],
+    [
+      "#",
+      "#",
+      {
+        "cell": 19
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      {
+        "cell": 20
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#"
+    ],
+    [
+      "#",
+      "#",
+      "#",
+      {
+        "cell": 21
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      {
+        "cell": 22
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#"
+    ],
+    [
+      {
+        "cell": 23
+      },
+      {
+        "cell": 24
+      },
+      {
+        "cell": 25
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      {
+        "cell": 26
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      "#"
+    ],
+    [
+      {
+        "cell": 27
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      {
+        "cell": 28
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      "#",
+      "#"
+    ],
+    [
+      {
+        "cell": 29
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 30
+      },
+      {
+        "cell": 31
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 32
+      },
+      {
+        "cell": 33
+      },
+      {
+        "cell": 34
+      },
+      {
+        "cell": 35
+      }
+    ],
+    [
+      "#",
+      "#",
+      "#",
+      "#",
+      {
+        "cell": 36
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      {
+        "cell": 37
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      }
+    ],
+    [
+      "#",
+      "#",
+      "#",
+      {
+        "cell": 38
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      {
+        "cell": 39
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      }
+    ],
+    [
+      "#",
+      "#",
+      {
+        "cell": 40
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      {
+        "cell": 41
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      "#"
+    ],
+    [
+      "#",
+      {
+        "cell": 42
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      "#",
+      {
+        "cell": 43
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 44
+      },
+      "#",
+      "#"
+    ],
+    [
+      {
+        "cell": 45
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      {
+        "cell": 46
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 47
+      },
+      {
+        "cell": 48
+      }
+    ],
+    [
+      {
+        "cell": 49
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      {
+        "cell": 50
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      }
+    ],
+    [
+      {
+        "cell": 51
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      {
+        "cell": 52
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      "#",
+      {
+        "cell": 53
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      },
+      {
+        "cell": 0
+      }
+    ]
+  ],
+  "clues": {
+    "Across": [
+      [
+        1,
+        "\"Donacon reprenu kaj ____ vivon ne venenu.\""
+      ],
+      [
+        5,
+        "Monta katego, kies ŝu-marko rivalas <i>Adidas</i>"
+      ],
+      [
+        9,
+        "Ŝaf-spec' kun molega lano"
+      ],
+      [
+        14,
+        "Hormon' ankaŭ nomata kiel epinefrin'"
+      ],
+      [
+        16,
+        "Multvalora metala tavolo"
+      ],
+      [
+        17,
+        "Profesia perant' de negoco"
+      ],
+      [
+        18,
+        "Prezmalpliig', ekzemple por TEJO'aĝuloj"
+      ],
+      [
+        19,
+        "Epoko dum kiu la ĉevalo ekloĝis en norda ameriko"
+      ],
+      [
+        20,
+        "Skuiĝ', eventuale de la tero"
+      ],
+      [
+        21,
+        "Narcisulo, laŭ Richard Dawkins"
+      ],
+      [
+        22,
+        "Se ne estus \"se\" kaj \"tamen\", mi dirus al ĉio ____."
+      ],
+      [
+        23,
+        "Vojaĝant' al lokoj kiel Romo, Novjorko, aŭ Tokjo"
+      ],
+      [
+        26,
+        "Granda frukto, kiu instruas detale gramatikon"
+      ],
+      [
+        27,
+        "Kiel nenio alia"
+      ],
+      [
+        28,
+        "Serpent' kun kapuĉo"
+      ],
+      [
+        29,
+        "Tiuj, kiujn ni bezonas, laŭ dolĉamar"
+      ],
+      [
+        36,
+        "Polenemul'"
+      ],
+      [
+        37,
+        "En la jena maniero"
+      ],
+      [
+        38,
+        "Fikcia groŝo"
+      ],
+      [
+        39,
+        "Plasta falus'"
+      ],
+      [
+        40,
+        "100 laŭ komputiloj"
+      ],
+      [
+        41,
+        "Agi kiel eterne rima"
+      ],
+      [
+        42,
+        "Febriga virus'"
+      ],
+      [
+        43,
+        "Kamarada"
+      ],
+      [
+        45,
+        "malminuse"
+      ],
+      [
+        46,
+        "Donas, nemalfareble, liberon al kato"
+      ],
+      [
+        49,
+        "Turniĝanta part' de maŝino"
+      ],
+      [
+        50,
+        ""
+      ],
+      [
+        51,
+        "El- aŭ en- loko, kutime pordo aŭ deklivo"
+      ],
+      [
+        52,
+        "Narkota drogo, kiu estigis militon inter ĉinujo kaj britujo"
+      ],
+      [
+        53,
+        "____ plena manĝotablo ĉiu estas tre afabla"
+      ]
+    ],
+    "Down": [
+      [
+        1,
+        "Laktokran', eventuale de bovino"
+      ],
+      [
+        2,
+        "Fila aŭ filina"
+      ],
+      [
+        3,
+        "Kiel falas ĵetita pilko"
+      ],
+      [
+        4,
+        "Sensenca"
+      ],
+      [
+        5,
+        "Patr' aŭ patrin'"
+      ],
+      [
+        6,
+        "Pro tio ke ŝin ĉiam kovris polvo, oni nomis ŝin Cindr_____"
+      ],
+      [
+        7,
+        "Super', aparte en Japanujo"
+      ],
+      [
+        8,
+        "Pend___o ne dronos"
+      ],
+      [
+        9,
+        "Murdo, perforto, aŭ kabeiĝo laŭ iuj"
+      ],
+      [
+        10,
+        "Granda misfaro"
+      ],
+      [
+        11,
+        "Mia prapatro, masonisto"
+      ],
+      [
+        12,
+        "Diservant' en moskeo"
+      ],
+      [
+        13,
+        "La plej baza muzika unu'"
+      ],
+      [
+        15,
+        "Nepetita Haloven-ornamaĵo"
+      ],
+      [
+        22,
+        "Senpena irmanier', ekzemple de ĉevalo"
+      ],
+      [
+        23,
+        "Senprokraste"
+      ],
+      [
+        24,
+        "Diable ne ĉiam ___ pordon sieĝas"
+      ],
+      [
+        25,
+        "tiun, kies sekso oni ne indikas"
+      ],
+      [
+        26,
+        "Porĉiua"
+      ],
+      [
+        28,
+        "Malfermita ___o tentas al ŝtelo"
+      ],
+      [
+        30,
+        "Jorge Camacho"
+      ],
+      [
+        31,
+        "\"___ pli\" kanto de Dolĉamar"
+      ],
+      [
+        32,
+        "Surŝeĝa, eventuale kontraŭvole"
+      ],
+      [
+        33,
+        "Nek al ___o, nek al celo"
+      ],
+      [
+        34,
+        "Gras' de avokado, inter aliaj"
+      ],
+      [
+        35,
+        "Sendube"
+      ],
+      [
+        38,
+        "Claude Piron, Hector Hodler, kaj Edmond Privat"
+      ],
+      [
+        39,
+        "Itala glaciaĵo"
+      ],
+      [
+        40,
+        "Kiel falas akcio post skandalo"
+      ],
+      [
+        41,
+        "Verkinto Nicolino de la poemaro <i>Sur la vivopad</i>"
+      ],
+      [
+        42,
+        "Oni ne pagas per ____o al sia tajloro"
+      ],
+      [
+        43,
+        "Mankas ____o en la kapo"
+      ],
+      [
+        44,
+        "Gefrata am' laŭ antikva eklezio, distinge al eroto"
+      ],
+      [
+        45,
+        "Perdinte la kapon, ___ haroj ne ploras"
+      ],
+      [
+        46,
+        "Biblia mezuro de greno"
+      ],
+      [
+        47,
+        "Pripensu malrapide kaj ___ decide"
+      ],
+      [
+        48,
+        "NaHCO3 aŭ NaCO3"
+      ]
+    ]
+  }
+}
