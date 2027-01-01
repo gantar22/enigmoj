@@ -311,6 +311,26 @@ export function jumpToPreviousClue(r, c, dir) {
     return false;
 }
 
+// Iri al la komenco de la sekva (1) aŭ antaŭa (-1) vorto. Post la lasta horizontala
+// venas la unua vertikala, kaj inverse.
+export function moveToWord(r, c, step) {
+    const words = ['across', 'down'].flatMap(dir =>
+        (state.currentPuzzleData.clues[dir] || []).map(clue => ({ num: clue[0], dir })));
+    const find = dir => {
+        const num = findClueNumber(r, c, dir);
+        return words.findIndex(w => w.dir === dir && w.num == num);
+    };
+    let index = find(state.currentDirection);
+    if (index === -1) index = find(state.currentDirection === 'across' ? 'down' : 'across');
+    if (index === -1) return false;
+
+    const { num, dir } = words[(index + step + words.length) % words.length];
+    handleClueClick(num, dir);
+    // La nova vorto povas komenciĝi en la sama ĉelo; tiam la fokuso ne ŝanĝiĝas
+    updateHighlights(state.lastActiveCell);
+    return true;
+}
+
 export function navigateClue(direction) {
     if (!state.lastActiveCell) return;
     const r = parseInt(state.lastActiveCell.dataset.row);

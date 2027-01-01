@@ -7,7 +7,7 @@ import { startTimer, stopTimer } from './timer.js';
 import { updateProgressBar, checkPuzzle, clearChecks, revealWord, savePencilState, loadPencilState, updateClearChecksVisibility } from './game.js';
 import { initTheme, toggleTheme } from './theme.js';
 import { renderKeyboard, updateKeyboardState, toggleKeyboard } from './keyboard.js';
-import { handleClueClick, navigateClue, updateHighlights, moveFocus, jumpToNextClue, jumpToPreviousClue, moveCursorForward } from './navigation.js';
+import { handleClueClick, navigateClue, updateHighlights, moveFocus, jumpToNextClue, jumpToPreviousClue, moveCursorForward, moveToWord } from './navigation.js';
 import { openSubmitModal, openCluesModal, closeSubmitModal, closeCluesModal, closeModal, closeConfirmModal, executeConfirm, sendSubmission, copySubmission, openSettingsModal, closeSettingsModal, saveSettings } from './modals.js';
 
 // Expose functions to global scope for HTML onclick handlers
@@ -77,17 +77,19 @@ function initList() {
     container.style.flexDirection = 'column';
 
     const categories = {
+        'novaj': { title: 'Novaj', el: null },
         'etetaj': { title: 'Etetaj', el: null },
         'malgrandaj': { title: 'Malgrandaj', el: null },
         'mezgrandaj': { title: 'Plengrandaj', el: null },
         'grandaj': { title: 'Grandaj', el: null }
     };
 
-    const categoryOrder = ['etetaj', 'malgrandaj', 'mezgrandaj', 'grandaj'];
+    const categoryOrder = ['novaj', 'etetaj', 'malgrandaj', 'mezgrandaj', 'grandaj'];
 
     categoryOrder.forEach(key => {
         const section = document.createElement('div');
         section.className = 'puzzle-category';
+        section.style.display = 'none'; // ĝis aperos karto
         section.style.marginBottom = '30px';
         section.style.width = '100%';
         
@@ -109,79 +111,67 @@ function initList() {
         section.appendChild(list);
         container.appendChild(section);
         categories[key].el = list;
+        categories[key].section = section;
     });
 
-    puzzleList.forEach(key => {
-        const addToCategory = (data, btn) => {
-            const w = data.dimensions ? data.dimensions.width : 0;
-            const h = data.dimensions ? data.dimensions.height : 0;
-            const maxDim = Math.max(w, h);
-            
-            let cat = 'grandaj';
-            if (maxDim <= 7) cat = 'etetaj';
-            else if (maxDim <= 11) cat = 'malgrandaj';
-            else if (maxDim <= 16) cat = 'mezgrandaj';
-            
-            categories[cat].el.appendChild(btn);
-        };
+    // Montri karton en ĝia loko, sendepende de la ordo, en kiu la dosieroj alvenas.
+    // Enigmoj sen publikigita solvo estas novaj kaj aperas unue, la plej nova komence.
+    const showCard = (key, index) => {
+        const data = puzzleStore[key];
+        const btn = document.createElement('button');
+        btn.className = 'puzzle-card';
+        btn.style.flex = '0 0 220px';
+        btn.onclick = () => loadGame(key);
+        renderCardContent(btn, key, data);
 
-        if (puzzleStore[key]) {
-            const btn = document.createElement('button');
-            btn.className = 'puzzle-card';
-            btn.style.flex = '0 0 220px';
-            addToCategory(puzzleStore[key], btn);
-            renderCardContent(btn, key, puzzleStore[key]);
-            btn.onclick = () => {
-                if (puzzleStore[key] && puzzleStore[key].puzzle) loadGame(key);
-            };
-            
-            // Check for deep link
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('id') === key && !state.currentPuzzleId) {
-                loadGame(key, false);
-            }
-        } else {
-            // Fetch metadata first
-            const basePath = `resources/enigmoj/${key}`;
-            fetch(`${basePath}/metadata.json`)
-                .then(r => r.ok ? r.json() : Promise.reject('Metadata missing'))
-                .then(metadata => {
-                    puzzleStore[key] = { ...metadata };
-                    
-                    const btn = document.createElement('button');
-                    btn.className = 'puzzle-card';
-                    btn.style.flex = '0 0 220px';
-                    btn.onclick = () => {
-                        if (puzzleStore[key] && puzzleStore[key].puzzle) loadGame(key);
-                    };
-                    
-                    addToCategory(puzzleStore[key], btn);
-                    renderCardContent(btn, key, puzzleStore[key]);
-                    
-                    return Promise.all([
-                        fetch(`${basePath}/puzzle.json`).then(r => r.ok ? r.json() : Promise.reject('Puzzle missing')),
-                        fetch(`${basePath}/solution.json`).then(r => r.ok ? r.json() : {}),
-                        Promise.resolve(btn)
-                    ]);
-                })
-                .then(([puzzle, solution, btn]) => {
-                    const data = { ...puzzleStore[key], ...puzzle, ...solution };
-                    if (!data.solution) {
-                        data.contestMode = true;
-                    }
-                    puzzleStore[key] = data;
-                    renderCardContent(btn, key, data);
-                    
-                    // Check for deep link
-                    const params = new URLSearchParams(window.location.search);
-                    if (params.get('id') === key && !state.currentPuzzleId) {
-                        loadGame(key, false);
-                    }
-                })
-                .catch(err => {
-                    console.error("Failed to load puzzle " + key, err);
-                });
+        const w = data.dimensions ? data.dimensions.width : 0;
+        const h = data.dimensions ? data.dimensions.height : 0;
+        const maxDim = Math.max(w, h);
+
+        let cat = 'grandaj';
+        if (!data.solution) cat = 'novaj';
+        else if (maxDim <= 7) cat = 'etetaj';
+        else if (maxDim <= 11) cat = 'malgrandaj';
+        else if (maxDim <= 16) cat = 'mezgrandaj';
+
+        const { el, section } = categories[cat];
+        const position = cat === 'novaj' ? -index : index;
+        btn.dataset.position = position;
+        const next = [...el.children].find(card => Number(card.dataset.position) > position);
+        el.insertBefore(btn, next || null);
+        section.style.display = '';
+
+        // Check for deep link
+        const wantedId = new URLSearchParams(window.location.search).get('id')
+            || new URLSearchParams(window.location.hash.slice(1)).get('id');
+        if (wantedId === key && !state.currentPuzzleId) {
+            loadGame(key, false);
         }
+    };
+
+    puzzleList.forEach((key, index) => {
+        if (puzzleStore[key]) {
+            showCard(key, index);
+            return;
+        }
+
+        const basePath = `resources/enigmoj/${key}`;
+        Promise.all([
+            fetch(`${basePath}/metadata.json`).then(r => r.ok ? r.json() : Promise.reject('Metadata missing')),
+            fetch(`${basePath}/puzzle.json`).then(r => r.ok ? r.json() : Promise.reject('Puzzle missing')),
+            fetch(`${basePath}/solution.json`).then(r => r.ok ? r.json() : {})
+        ])
+            .then(([metadata, puzzle, solution]) => {
+                const data = { ...metadata, ...puzzle, ...solution };
+                if (!data.solution) {
+                    data.contestMode = true;
+                }
+                puzzleStore[key] = data;
+                showCard(key, index);
+            })
+            .catch(err => {
+                console.error("Failed to load puzzle " + key, err);
+            });
     });
 }
 
@@ -329,7 +319,7 @@ function handleFileUpload(e) {
 function loadGame(id, updateUrl = true) {
     const record = puzzleStore[id];
     if (!record) {
-        alert("Puzzle data not found!");
+        alert("La enigmo ne estas trovita!");
         return;
     }
 
@@ -447,6 +437,11 @@ gridContainer.addEventListener('keydown', (e) => {
     let moved = false;
 
     switch (e.key) {
+        case 'Tab':
+            if (e.ctrlKey || e.altKey || e.metaKey) return;
+            e.preventDefault();
+            moved = moveToWord(r, c, e.shiftKey ? -1 : 1);
+            break;
         case 'ArrowUp':
             if (state.currentDirection === 'across') {
                 state.currentDirection = 'down';
@@ -794,6 +789,12 @@ if (hasParam('enigmo')) {
         alert("Eraro dum ŝargado de la enigmo. Kontrolu la ligilon.");
         showList(false);
     }
-} else if (hasParam('id')) loadGame(getParam('id'), false);
+} else if (hasParam('id')) {
+    // Listigitan enigmon malfermos initList, kiam ĝiaj dosieroj estos alvenintaj
+    if (!puzzleList.includes(getParam('id'))) {
+        loadGame(getParam('id'), false);
+        showList(false);
+    }
+}
 else if (hasParam('about')) showAbout(false);
 else showList(false);

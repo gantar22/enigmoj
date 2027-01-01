@@ -7,7 +7,7 @@ export function renderPlaceholder(btn, key) {
     btn.innerHTML = `
         <div class="puzzle-title" style="min-height: 3.5em; display: flex; align-items: center; justify-content: center;"><span>${formatTitle(key)}</span></div>
         <div class="puzzle-preview" style="aspect-ratio: 1; background-color: rgba(128,128,128,0.1); width: 100%; border-radius: 4px;"></div>
-        <div class="puzzle-status">Loading...</div>
+        <div class="puzzle-status">Ŝargiĝas...</div>
     `;
 }
 
@@ -71,7 +71,7 @@ export function renderCardContent(btn, key, p) {
                 const s = (parseInt(savedTime, 10) % 60).toString().padStart(2, '0');
                 status = `${m}:${s}`;
             } else {
-                status = 'In Progress';
+                status = 'Komencita';
             }
         }
     }

@@ -150,6 +150,12 @@ export function closeModal() {
     }
 }
 
+// Fermi la dialogon sen sendi la solvon. Oni povas ankoraŭ sendi ĝin per la menuo.
+export function declineSubmission() {
+    state.isPuzzleSolved = true; // la tempomezurilo restu haltigita
+    closeModal();
+}
+
 export function openSettingsModal() {
     const spaceAction = localStorage.getItem('cw_setting_space_action') || 'toggle';
     const select = document.getElementById('setting-space-action');

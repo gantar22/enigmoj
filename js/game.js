@@ -2,7 +2,7 @@ import { state } from './state.js';
 import { saveProgress } from './storage.js';
 import { formatTime } from './utils.js';
 import { stopTimer, startTimer } from './timer.js';
-import { showConfirmModal, closeModal, openSubmitModal } from './modals.js';
+import { showConfirmModal, closeModal, openSubmitModal, declineSubmission } from './modals.js';
 
 export function savePencilState() {
     if (!state.currentPuzzleId) return;
@@ -70,6 +70,12 @@ export function updateProgressBar(fromUser = false) {
         } else {
             submitBtn.style.display = 'none';
         }
+    }
+
+    // Se oni daŭrigas post rifuzo sendi, la tempo denove kuru
+    if (fromUser && state.isContestMode && state.isPuzzleSolved && filled < total) {
+        state.isPuzzleSolved = false;
+        startTimer();
     }
 
     if (fromUser && filled === total && state.lastFilledCount < total) {
@@ -249,6 +255,9 @@ export function checkAndShowModal() {
     const title = document.getElementById('modal-title');
     const msg = document.getElementById('modal-message');
     const btn = document.getElementById('modal-btn');
+    const declineBtn = document.getElementById('modal-decline-btn');
+    declineBtn.style.display = state.isContestMode ? '' : 'none';
+    declineBtn.onclick = declineSubmission;
 
     if (state.isContestMode) {
         title.textContent = "Enigmo Plenigita";
@@ -278,6 +287,8 @@ export function checkAndShowModal() {
         title.textContent = "Gratulon!";
         msg.innerHTML = `Vi sukcese solvis la enigmon!<br>Tempo: ${formatTime(state.puzzleSeconds)}`;
         btn.className = "modal-btn success";
+        btn.textContent = "Fermi";
+        btn.onclick = closeModal;
     } else {
         title.textContent = "Preskaŭ...";
         msg.textContent = "La krado estas plena, sed estas kelkaj eraroj.";

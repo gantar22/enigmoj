@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="eo">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
-    <title>Enigmoj Puzzles</title>
+    <title>Enigmoj</title>
     <link rel="stylesheet" href="styles.css"> 
     <style>
         .main-nav { background: var(--bg-secondary, #f0f0f0); padding: 10px; margin-bottom: 20px; }
@@ -48,7 +48,7 @@
                     <button class="menu-item menu-check" onclick="checkPuzzle(); toggleMenu()">Kontroli Enigmon</button>
                     <button class="menu-item menu-clear" onclick="clearChecks(); toggleMenu()">Nuligi Kontroladon</button>
                     <button class="menu-item mobile-only" onclick="openCluesModal(); toggleMenu()">Montri Indikojn</button>
-                    <button id="menu-submit-btn" class="menu-item" onclick="openSubmitModal(); toggleMenu()" style="display: none;">Submit Solution</button>
+                    <button id="menu-submit-btn" class="menu-item" onclick="openSubmitModal(); toggleMenu()" style="display: none;">Submeti Solvon</button>
                     <button class="menu-item" onclick="toggleKeyboard(); toggleMenu()">Ŝalti Klavaron</button>
                     <button class="menu-item" onclick="openSettingsModal(); toggleMenu()">Agordoj</button>
                     <button class="menu-item" onclick="toggleTheme(); toggleMenu()">Ŝanĝi Helreĝimon</button>
@@ -82,8 +82,8 @@
     </div>
 
     <div id="consent-banner">
-        We store your game progress on this device so you can resume later.
-        <button onclick="acceptConsent()">I understand</button>
+        Ni konservas vian progreson en ĉi tiu aparato, por ke vi povu daŭrigi poste.
+        <button onclick="acceptConsent()">Mi komprenas</button>
     </div>
 
     <!-- SETTINGS MODAL -->
@@ -137,7 +137,10 @@
         <div class="modal-content">
             <div id="modal-title" class="modal-title"></div>
             <div id="modal-message" class="modal-message"></div>
-            <button id="modal-btn" class="modal-btn" onclick="closeModal()">Close</button>
+            <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <button id="modal-decline-btn" class="modal-btn secondary" style="display: none;">Ne Submeti</button>
+                <button id="modal-btn" class="modal-btn" onclick="closeModal()">Fermi</button>
+            </div>
         </div>
     </div>
 
