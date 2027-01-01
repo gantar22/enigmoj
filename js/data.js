@@ -28,5 +28,6 @@ export const puzzleList = [
     'senteme_2',
     'sur_sxildo',
     'neniam_maljuniĝos',
+    'homoj_homaj',
 ];
 export const puzzleStore = {};
